@@ -5,8 +5,7 @@ const PRACTICE_SCENE := "res://scenes/main.tscn"
 @onready var camera_pivot: Node3D = $Backdrop/SubViewport/Showcase/CameraPivot
 @onready var hero_mount: Node3D = $Backdrop/SubViewport/Showcase/HeroMount
 
-@onready var category_label: Label = $SafeArea/Columns/RightColumn/GaragePlate/VBox/MetaRow/CategoryLabel
-@onready var rating_label: Label = $SafeArea/Columns/RightColumn/GaragePlate/VBox/MetaRow/RatingLabel
+@onready var category_label: Label = $SafeArea/Columns/RightColumn/GaragePlate/VBox/CategoryLabel
 @onready var prev_vehicle_button: Button = $SafeArea/Columns/RightColumn/GaragePlate/VBox/PickerRow/PrevVehicleButton
 @onready var vehicle_name_label: Label = $SafeArea/Columns/RightColumn/GaragePlate/VBox/PickerRow/VehicleNameLabel
 @onready var next_vehicle_button: Button = $SafeArea/Columns/RightColumn/GaragePlate/VBox/PickerRow/NextVehicleButton
@@ -41,9 +40,8 @@ func _refresh_vehicle_selector() -> void:
 	var index := GameState.selected_vehicle_index + 1
 	var total := GameState.VEHICLES.size()
 
-	category_label.text = "%s  •  %d / %d" % [String(entry["category"]).to_upper(), index, total]
-	rating_label.text = "POWER: %s" % String(entry["speed_rating"]).to_upper()
-	vehicle_name_label.text = String(entry["name"]).to_upper()
+	category_label.text = "%s (%d/%d)" % [String(entry["category"]), index, total]
+	vehicle_name_label.text = String(entry["name"])
 
 	if hero_mount != null:
 		for child in hero_mount.get_children():
@@ -76,7 +74,15 @@ func _on_practice_pressed() -> void:
 	get_tree().change_scene_to_file(PRACTICE_SCENE)
 
 func _on_records_pressed() -> void:
-	_show_status("Lap Records are coming soon.")
+	if GameState.recorded_laps.is_empty():
+		_show_status("No laps recorded yet.")
+		return
+	var lines: Array[String] = ["Best: %s" % GameState.format_time(GameState.overall_best_lap)]
+	var start_idx := maxi(0, GameState.recorded_laps.size() - 4)
+	for i in range(GameState.recorded_laps.size() - 1, start_idx - 1, -1):
+		var rec: Dictionary = GameState.recorded_laps[i]
+		lines.append("Lap %d  %s  (%s)" % [rec["lap"], GameState.format_time(rec["time"]), rec["vehicle"]])
+	_show_status("\n".join(lines))
 
 func _on_settings_pressed() -> void:
 	_show_status("Settings are coming soon.")

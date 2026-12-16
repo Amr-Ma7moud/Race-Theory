@@ -12,108 +12,94 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
 content_margin_left = 18.0
 content_margin_top = 11.0
-content_margin_right = 20.0
+content_margin_right = 18.0
 content_margin_bottom = 11.0
-bg_color = Color(0.06, 0.075, 0.11, 0.72)
-border_width_left = 3
-border_color = Color(1, 1, 1, 0.16)
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
+bg_color = Color(0.06, 0.07, 0.09, 0.52)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
-content_margin_left = 22.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_active"]
+content_margin_left = 20.0
 content_margin_top = 11.0
-content_margin_right = 20.0
+content_margin_right = 18.0
 content_margin_bottom = 11.0
-bg_color = Color(0.98, 0.36, 0.12, 0.94)
-border_width_left = 5
-border_color = Color(1, 0.82, 0.2, 1)
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
+bg_color = Color(1, 1, 1, 0.96)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
-content_margin_left = 22.0
+content_margin_left = 20.0
 content_margin_top = 11.0
-content_margin_right = 20.0
+content_margin_right = 18.0
 content_margin_bottom = 11.0
-bg_color = Color(0.78, 0.24, 0.08, 1)
-border_width_left = 5
-border_color = Color(1, 0.82, 0.2, 1)
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_focus"]
-content_margin_left = 22.0
-content_margin_top = 11.0
-content_margin_right = 20.0
-content_margin_bottom = 11.0
-bg_color = Color(0.12, 0.15, 0.22, 0.9)
-border_width_left = 5
-border_color = Color(1, 0.72, 0.08, 1)
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
+bg_color = Color(0.86, 0.88, 0.92, 0.96)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="Theme" id="Theme_menu"]
-Button/colors/font_color = Color(0.92, 0.94, 0.98, 1)
-Button/colors/font_focus_color = Color(1, 1, 1, 1)
-Button/colors/font_hover_color = Color(1, 1, 1, 1)
-Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_color = Color(1, 1, 1, 0.94)
+Button/colors/font_focus_color = Color(0.08, 0.09, 0.12, 1)
+Button/colors/font_hover_color = Color(0.08, 0.09, 0.12, 1)
+Button/colors/font_pressed_color = Color(0.08, 0.09, 0.12, 1)
 Button/font_sizes/font_size = 16
-Button/styles/focus = SubResource("StyleBoxFlat_btn_focus")
-Button/styles/hover = SubResource("StyleBoxFlat_btn_hover")
+Button/styles/focus = SubResource("StyleBoxFlat_btn_active")
+Button/styles/hover = SubResource("StyleBoxFlat_btn_active")
 Button/styles/normal = SubResource("StyleBoxFlat_btn_normal")
 Button/styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_garage"]
-content_margin_left = 18.0
-content_margin_top = 14.0
-content_margin_right = 18.0
-content_margin_bottom = 14.0
-bg_color = Color(0.06, 0.075, 0.11, 0.84)
-border_width_top = 3
-border_color = Color(1, 0.72, 0.08, 1)
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.06, 0.07, 0.09, 0.56)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arrow_normal"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.12)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
-shadow_color = Color(0, 0, 0, 0.4)
-shadow_size = 14
-shadow_offset = Vector2(0, 6)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arrow"]
-content_margin_left = 12.0
-content_margin_top = 6.0
-content_margin_right = 12.0
-content_margin_bottom = 6.0
-bg_color = Color(0.14, 0.17, 0.24, 0.95)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arrow_hover"]
-content_margin_left = 12.0
-content_margin_top = 6.0
-content_margin_right = 12.0
-content_margin_bottom = 6.0
-bg_color = Color(1, 0.42, 0.14, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arrow_active"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.96)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_status"]
 content_margin_left = 14.0
 content_margin_top = 8.0
 content_margin_right = 14.0
 content_margin_bottom = 8.0
-bg_color = Color(0.06, 0.075, 0.11, 0.82)
-border_width_left = 3
-border_color = Color(1, 0.72, 0.08, 1)
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
+bg_color = Color(0.06, 0.07, 0.09, 0.68)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="Gradient" id="Gradient_overlay"]
-offsets = PackedFloat32Array(0, 0.45, 1)
-colors = PackedColorArray(0.04, 0.05, 0.08, 0.84, 0.04, 0.05, 0.08, 0.36, 0.04, 0.05, 0.08, 0.02)
+offsets = PackedFloat32Array(0, 0.42, 1)
+colors = PackedColorArray(0.04, 0.05, 0.08, 0.42, 0.04, 0.05, 0.08, 0.12, 0.04, 0.05, 0.08, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_overlay"]
 gradient = SubResource("Gradient_overlay")
@@ -212,64 +198,54 @@ grow_vertical = 2
 theme_override_constants/margin_left = 56
 theme_override_constants/margin_top = 48
 theme_override_constants/margin_right = 56
-theme_override_constants/margin_bottom = 36
+theme_override_constants/margin_bottom = 40
 
 [node name="Columns" type="HBoxContainer" parent="SafeArea"]
 layout_mode = 2
 
 [node name="LeftRail" type="VBoxContainer" parent="SafeArea/Columns"]
-custom_minimum_size = Vector2(280, 0)
+custom_minimum_size = Vector2(240, 0)
 layout_mode = 2
 size_flags_horizontal = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 28
 
-[node name="TitleBlock" type="VBoxContainer" parent="SafeArea/Columns/LeftRail"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="TitleLabel" type="Label" parent="SafeArea/Columns/LeftRail/TitleBlock"]
+[node name="TitleLabel" type="Label" parent="SafeArea/Columns/LeftRail"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.55)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 3
-theme_override_font_sizes/font_size = 44
-text = "RACE THEORY"
-
-[node name="AccentRule" type="ColorRect" parent="SafeArea/Columns/LeftRail/TitleBlock"]
-custom_minimum_size = Vector2(96, 4)
-layout_mode = 2
-size_flags_horizontal = 0
-color = Color(1, 0.72, 0.08, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 42
+text = "Race Theory"
 
 [node name="NavButtons" type="VBoxContainer" parent="SafeArea/Columns/LeftRail"]
 layout_mode = 2
 size_flags_vertical = 6
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="StartAIButton" type="Button" parent="SafeArea/Columns/LeftRail/NavButtons" unique_id=46337110]
 layout_mode = 2
-text = "START GAME"
+text = "Start Game"
 alignment = 0
 
 [node name="PracticeButton" type="Button" parent="SafeArea/Columns/LeftRail/NavButtons" unique_id=614844046]
 layout_mode = 2
-text = "PRACTICE"
+text = "Practice"
 alignment = 0
 
 [node name="RecordsButton" type="Button" parent="SafeArea/Columns/LeftRail/NavButtons" unique_id=463822540]
 layout_mode = 2
-text = "RECORDS"
+text = "Records"
 alignment = 0
 
 [node name="SettingsButton" type="Button" parent="SafeArea/Columns/LeftRail/NavButtons" unique_id=2003473156]
 layout_mode = 2
-text = "SETTINGS"
+text = "Settings"
 alignment = 0
 
 [node name="QuitButton" type="Button" parent="SafeArea/Columns/LeftRail/NavButtons" unique_id=1997186218]
 layout_mode = 2
-text = "QUIT"
+text = "Quit"
 alignment = 0
 
 [node name="StatusPanel" type="PanelContainer" parent="SafeArea/Columns/LeftRail/NavButtons" unique_id=1647222021]
@@ -279,7 +255,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_status")
 
 [node name="StatusLabel" type="Label" parent="SafeArea/Columns/LeftRail/NavButtons/StatusPanel" unique_id=1004452237]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.9, 0.7, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
 theme_override_font_sizes/font_size = 13
 autowrap_mode = 3
 
@@ -289,56 +265,47 @@ size_flags_horizontal = 10
 size_flags_vertical = 8
 
 [node name="GaragePlate" type="PanelContainer" parent="SafeArea/Columns/RightColumn"]
-custom_minimum_size = Vector2(310, 0)
+custom_minimum_size = Vector2(268, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_garage")
 
 [node name="VBox" type="VBoxContainer" parent="SafeArea/Columns/RightColumn/GaragePlate"]
 layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="MetaRow" type="HBoxContainer" parent="SafeArea/Columns/RightColumn/GaragePlate/VBox"]
-layout_mode = 2
-
-[node name="CategoryLabel" type="Label" parent="SafeArea/Columns/RightColumn/GaragePlate/VBox/MetaRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 0.72, 0.08, 1)
-theme_override_font_sizes/font_size = 12
-text = "CAR  •  1 / 5"
-
-[node name="RatingLabel" type="Label" parent="SafeArea/Columns/RightColumn/GaragePlate/VBox/MetaRow"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.72, 0.77, 0.85, 1)
-theme_override_font_sizes/font_size = 12
-text = "POWER: STANDARD"
+theme_override_constants/separation = 2
 
 [node name="PickerRow" type="HBoxContainer" parent="SafeArea/Columns/RightColumn/GaragePlate/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="PrevVehicleButton" type="Button" parent="SafeArea/Columns/RightColumn/GaragePlate/VBox/PickerRow"]
-custom_minimum_size = Vector2(38, 34)
+custom_minimum_size = Vector2(34, 30)
 layout_mode = 2
-theme_override_styles/focus = SubResource("StyleBoxFlat_arrow_hover")
-theme_override_styles/hover = SubResource("StyleBoxFlat_arrow_hover")
-theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_arrow_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_arrow_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_arrow_active")
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_arrow_active")
 text = "<"
 
 [node name="VehicleNameLabel" type="Label" parent="SafeArea/Columns/RightColumn/GaragePlate/VBox/PickerRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 18
-text = "YELLOW TRUCK"
+theme_override_font_sizes/font_size = 16
+text = "Yellow Truck"
 horizontal_alignment = 1
 
 [node name="NextVehicleButton" type="Button" parent="SafeArea/Columns/RightColumn/GaragePlate/VBox/PickerRow"]
-custom_minimum_size = Vector2(38, 34)
+custom_minimum_size = Vector2(34, 30)
 layout_mode = 2
-theme_override_styles/focus = SubResource("StyleBoxFlat_arrow_hover")
-theme_override_styles/hover = SubResource("StyleBoxFlat_arrow_hover")
-theme_override_styles/normal = SubResource("StyleBoxFlat_arrow")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_arrow_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_arrow_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_arrow_active")
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_arrow_active")
 text = ">"
+
+[node name="CategoryLabel" type="Label" parent="SafeArea/Columns/RightColumn/GaragePlate/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.62)
+theme_override_font_sizes/font_size = 12
+text = "Car"
+horizontal_alignment = 1

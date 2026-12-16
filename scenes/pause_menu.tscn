@@ -5,55 +5,44 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
 content_margin_left = 18.0
 content_margin_top = 11.0
-content_margin_right = 20.0
+content_margin_right = 18.0
 content_margin_bottom = 11.0
-bg_color = Color(0.06, 0.075, 0.11, 0.86)
-border_width_left = 3
-border_color = Color(1, 1, 1, 0.18)
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
+bg_color = Color(0.08, 0.09, 0.12, 0.72)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
-content_margin_left = 22.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_active"]
+content_margin_left = 20.0
 content_margin_top = 11.0
-content_margin_right = 20.0
+content_margin_right = 18.0
 content_margin_bottom = 11.0
-bg_color = Color(0.98, 0.36, 0.12, 0.94)
-border_width_left = 5
-border_color = Color(1, 0.82, 0.2, 1)
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
+bg_color = Color(1, 1, 1, 0.96)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
-content_margin_left = 22.0
+content_margin_left = 20.0
 content_margin_top = 11.0
-content_margin_right = 20.0
+content_margin_right = 18.0
 content_margin_bottom = 11.0
-bg_color = Color(0.78, 0.24, 0.08, 1)
-border_width_left = 5
-border_color = Color(1, 0.82, 0.2, 1)
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_focus"]
-content_margin_left = 22.0
-content_margin_top = 11.0
-content_margin_right = 20.0
-content_margin_bottom = 11.0
-bg_color = Color(0.12, 0.15, 0.22, 0.94)
-border_width_left = 5
-border_color = Color(1, 0.72, 0.08, 1)
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
+bg_color = Color(0.86, 0.88, 0.92, 0.96)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="Theme" id="Theme_pause"]
-Button/colors/font_color = Color(0.92, 0.94, 0.98, 1)
-Button/colors/font_focus_color = Color(1, 1, 1, 1)
-Button/colors/font_hover_color = Color(1, 1, 1, 1)
-Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_color = Color(1, 1, 1, 0.94)
+Button/colors/font_focus_color = Color(0.08, 0.09, 0.12, 1)
+Button/colors/font_hover_color = Color(0.08, 0.09, 0.12, 1)
+Button/colors/font_pressed_color = Color(0.08, 0.09, 0.12, 1)
 Button/font_sizes/font_size = 16
-Button/styles/focus = SubResource("StyleBoxFlat_btn_focus")
-Button/styles/hover = SubResource("StyleBoxFlat_btn_hover")
+Button/styles/focus = SubResource("StyleBoxFlat_btn_active")
+Button/styles/hover = SubResource("StyleBoxFlat_btn_active")
 Button/styles/normal = SubResource("StyleBoxFlat_btn_normal")
 Button/styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 
@@ -62,11 +51,11 @@ content_margin_left = 14.0
 content_margin_top = 8.0
 content_margin_right = 14.0
 content_margin_bottom = 8.0
-bg_color = Color(0.06, 0.075, 0.11, 0.86)
-border_width_left = 3
-border_color = Color(1, 0.72, 0.08, 1)
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
+bg_color = Color(0.08, 0.09, 0.12, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -90,7 +79,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.03, 0.04, 0.07, 0.72)
+color = Color(0.03, 0.04, 0.06, 0.6)
 
 [node name="CenterContainer" type="CenterContainer" parent="Root"]
 layout_mode = 1
@@ -101,49 +90,44 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Column" type="VBoxContainer" parent="Root/CenterContainer"]
-custom_minimum_size = Vector2(280, 0)
+custom_minimum_size = Vector2(240, 0)
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="TitleLabel" type="Label" parent="Root/CenterContainer/Column"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 36
-text = "PAUSED"
-
-[node name="AccentRule" type="ColorRect" parent="Root/CenterContainer/Column"]
-custom_minimum_size = Vector2(72, 4)
-layout_mode = 2
-size_flags_horizontal = 0
-color = Color(1, 0.72, 0.08, 1)
+theme_override_font_sizes/font_size = 34
+text = "Paused"
+horizontal_alignment = 1
 
 [node name="Spacer" type="Control" parent="Root/CenterContainer/Column"]
-custom_minimum_size = Vector2(0, 8)
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
 [node name="ResumeButton" type="Button" parent="Root/CenterContainer/Column"]
 layout_mode = 2
-text = "RESUME"
+text = "Resume"
 alignment = 0
 
 [node name="RestartButton" type="Button" parent="Root/CenterContainer/Column"]
 layout_mode = 2
-text = "RESTART"
+text = "Restart"
 alignment = 0
 
 [node name="SettingsButton" type="Button" parent="Root/CenterContainer/Column"]
 layout_mode = 2
-text = "SETTINGS"
+text = "Settings"
 alignment = 0
 
 [node name="MainMenuButton" type="Button" parent="Root/CenterContainer/Column"]
 layout_mode = 2
-text = "MAIN MENU"
+text = "Main Menu"
 alignment = 0
 
 [node name="QuitButton" type="Button" parent="Root/CenterContainer/Column"]
 layout_mode = 2
-text = "QUIT"
+text = "Quit"
 alignment = 0
 
 [node name="StatusPanel" type="PanelContainer" parent="Root/CenterContainer/Column"]
@@ -153,6 +137,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_status")
 
 [node name="StatusLabel" type="Label" parent="Root/CenterContainer/Column/StatusPanel"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.9, 0.7, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 0.88)
 theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
 autowrap_mode = 3
