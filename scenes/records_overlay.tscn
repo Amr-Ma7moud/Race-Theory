@@ -1,0 +1,211 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/records_overlay.gd" id="1_records"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.09, 0.12, 0.72)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_active"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.96)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.86, 0.88, 0.92, 0.96)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Theme" id="Theme_records"]
+Button/colors/font_color = Color(1, 1, 1, 0.94)
+Button/colors/font_focus_color = Color(0.08, 0.09, 0.12, 1)
+Button/colors/font_hover_color = Color(0.08, 0.09, 0.12, 1)
+Button/colors/font_pressed_color = Color(0.08, 0.09, 0.12, 1)
+Button/font_sizes/font_size = 15
+Button/styles/focus = SubResource("StyleBoxFlat_btn_active")
+Button/styles/hover = SubResource("StyleBoxFlat_btn_active")
+Button/styles/normal = SubResource("StyleBoxFlat_btn_normal")
+Button/styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_picker"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.09, 0.12, 0.72)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arrow_normal"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.12)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arrow_active"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.96)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="RecordsOverlay" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_records")
+script = ExtResource("1_records")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.06, 0.68)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderRow" type="HBoxContainer" parent="Center/Content"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Center/Content/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 34
+text = "Records"
+
+[node name="BestSummaryLabel" type="Label" parent="Center/Content/HeaderRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 16
+text = "Best  00:00.00"
+horizontal_alignment = 2
+
+[node name="FilterPlate" type="PanelContainer" parent="Center/Content"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_picker")
+
+[node name="PickerRow" type="HBoxContainer" parent="Center/Content/FilterPlate"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PrevFilterButton" type="Button" parent="Center/Content/FilterPlate/PickerRow"]
+custom_minimum_size = Vector2(36, 30)
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_arrow_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_arrow_active")
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_arrow_active")
+text = "<"
+
+[node name="FilterNameLabel" type="Label" parent="Center/Content/FilterPlate/PickerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "All Vehicles"
+horizontal_alignment = 1
+
+[node name="NextFilterButton" type="Button" parent="Center/Content/FilterPlate/PickerRow"]
+custom_minimum_size = Vector2(36, 30)
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_arrow_active")
+theme_override_styles/hover = SubResource("StyleBoxFlat_arrow_active")
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_arrow_active")
+text = ">"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Center/Content"]
+custom_minimum_size = Vector2(0, 236)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="RowsContainer" type="VBoxContainer" parent="Center/Content/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="EmptyLabel" type="Label" parent="Center/Content"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.68)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.45)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 15
+text = "No laps recorded yet."
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="Center/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CloseButton" type="Button" parent="Center/Content/Actions"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Close"
+alignment = 0
+
+[node name="Spacer" type="Control" parent="Center/Content/Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClearButton" type="Button" parent="Center/Content/Actions"]
+custom_minimum_size = Vector2(104, 0)
+layout_mode = 2
+text = "Clear"

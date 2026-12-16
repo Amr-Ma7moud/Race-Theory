@@ -17,6 +17,9 @@ const PRACTICE_SCENE := "res://scenes/main.tscn"
 @onready var quit_button: Button = $SafeArea/Columns/LeftRail/NavButtons/QuitButton
 @onready var status_panel: PanelContainer = $SafeArea/Columns/LeftRail/NavButtons/StatusPanel
 @onready var status_label: Label = $SafeArea/Columns/LeftRail/NavButtons/StatusPanel/StatusLabel
+@onready var safe_area: MarginContainer = $SafeArea
+@onready var records_overlay: Control = $RecordsOverlay
+@onready var settings_overlay: Control = $SettingsOverlay
 
 func _ready() -> void:
 	prev_vehicle_button.pressed.connect(_on_prev_vehicle_pressed)
@@ -26,6 +29,14 @@ func _ready() -> void:
 	records_button.pressed.connect(_on_records_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
+	records_overlay.closed.connect(func() -> void:
+		safe_area.visible = true
+		records_button.grab_focus()
+	)
+	settings_overlay.closed.connect(func() -> void:
+		safe_area.visible = true
+		settings_button.grab_focus()
+	)
 	status_panel.visible = false
 
 	_refresh_vehicle_selector()
@@ -74,18 +85,14 @@ func _on_practice_pressed() -> void:
 	get_tree().change_scene_to_file(PRACTICE_SCENE)
 
 func _on_records_pressed() -> void:
-	if GameState.recorded_laps.is_empty():
-		_show_status("No laps recorded yet.")
-		return
-	var lines: Array[String] = ["Best: %s" % GameState.format_time(GameState.overall_best_lap)]
-	var start_idx := maxi(0, GameState.recorded_laps.size() - 4)
-	for i in range(GameState.recorded_laps.size() - 1, start_idx - 1, -1):
-		var rec: Dictionary = GameState.recorded_laps[i]
-		lines.append("Lap %d  %s  (%s)" % [rec["lap"], GameState.format_time(rec["time"]), rec["vehicle"]])
-	_show_status("\n".join(lines))
+	status_panel.visible = false
+	safe_area.visible = false
+	records_overlay.open_overlay()
 
 func _on_settings_pressed() -> void:
-	_show_status("Settings are coming soon.")
+	status_panel.visible = false
+	safe_area.visible = false
+	settings_overlay.open_overlay()
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()

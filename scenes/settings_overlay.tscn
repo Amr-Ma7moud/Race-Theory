@@ -1,0 +1,269 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/settings_overlay.gd" id="1_settings"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill"]
+content_margin_left = 18.0
+content_margin_top = 11.0
+content_margin_right = 18.0
+content_margin_bottom = 11.0
+bg_color = Color(0.08, 0.09, 0.12, 0.72)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 16.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 9.0
+bg_color = Color(0.08, 0.09, 0.12, 0.72)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_active"]
+content_margin_left = 16.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 9.0
+bg_color = Color(1, 1, 1, 0.96)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 16.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 9.0
+bg_color = Color(0.86, 0.88, 0.92, 0.96)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_bg"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 0.16)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 0.92)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="Theme" id="Theme_settings"]
+Button/colors/font_color = Color(1, 1, 1, 0.94)
+Button/colors/font_focus_color = Color(0.08, 0.09, 0.12, 1)
+Button/colors/font_hover_color = Color(0.08, 0.09, 0.12, 1)
+Button/colors/font_pressed_color = Color(0.08, 0.09, 0.12, 1)
+Button/font_sizes/font_size = 15
+Button/styles/focus = SubResource("StyleBoxFlat_btn_active")
+Button/styles/hover = SubResource("StyleBoxFlat_btn_active")
+Button/styles/normal = SubResource("StyleBoxFlat_btn_normal")
+Button/styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_fill")
+HSlider/styles/slider = SubResource("StyleBoxFlat_slider_bg")
+Label/colors/font_color = Color(1, 1, 1, 0.92)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.45)
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/font_sizes/font_size = 15
+
+[node name="SettingsOverlay" type="Control"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_settings")
+script = ExtResource("1_settings")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.06, 0.68)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="Center/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 34
+text = "Settings"
+
+[node name="Rows" type="VBoxContainer" parent="Center/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MasterPill" type="PanelContainer" parent="Center/Content/Rows"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="HBox" type="HBoxContainer" parent="Center/Content/Rows/MasterPill"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Center/Content/Rows/MasterPill/HBox"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+text = "Master Volume"
+
+[node name="MasterSlider" type="HSlider" parent="Center/Content/Rows/MasterPill/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="MasterValue" type="Label" parent="Center/Content/Rows/MasterPill/HBox"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.68)
+text = "100%"
+horizontal_alignment = 2
+
+[node name="EnginePill" type="PanelContainer" parent="Center/Content/Rows"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="HBox" type="HBoxContainer" parent="Center/Content/Rows/EnginePill"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Center/Content/Rows/EnginePill/HBox"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+text = "Engine Volume"
+
+[node name="EngineSlider" type="HSlider" parent="Center/Content/Rows/EnginePill/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="EngineValue" type="Label" parent="Center/Content/Rows/EnginePill/HBox"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.68)
+text = "100%"
+horizontal_alignment = 2
+
+[node name="SfxPill" type="PanelContainer" parent="Center/Content/Rows"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="HBox" type="HBoxContainer" parent="Center/Content/Rows/SfxPill"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Center/Content/Rows/SfxPill/HBox"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+text = "SFX Volume"
+
+[node name="SfxSlider" type="HSlider" parent="Center/Content/Rows/SfxPill/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="SfxValue" type="Label" parent="Center/Content/Rows/SfxPill/HBox"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.68)
+text = "100%"
+horizontal_alignment = 2
+
+[node name="CameraRow" type="HBoxContainer" parent="Center/Content/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CameraPill" type="PanelContainer" parent="Center/Content/Rows/CameraRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="Label" type="Label" parent="Center/Content/Rows/CameraRow/CameraPill"]
+layout_mode = 2
+text = "Default Camera"
+
+[node name="Segment" type="HBoxContainer" parent="Center/Content/Rows/CameraRow"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TrackCamButton" type="Button" parent="Center/Content/Rows/CameraRow/Segment"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "Track"
+
+[node name="ThirdCamButton" type="Button" parent="Center/Content/Rows/CameraRow/Segment"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+text = "Third Person"
+
+[node name="FullscreenRow" type="HBoxContainer" parent="Center/Content/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FullscreenPill" type="PanelContainer" parent="Center/Content/Rows/FullscreenRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="Label" type="Label" parent="Center/Content/Rows/FullscreenRow/FullscreenPill"]
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="FullscreenButton" type="Button" parent="Center/Content/Rows/FullscreenRow"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+text = "Off"
+
+[node name="Actions" type="HBoxContainer" parent="Center/Content"]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Center/Content/Actions"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Back"
+alignment = 0

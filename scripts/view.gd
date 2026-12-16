@@ -27,6 +27,37 @@ func _ready():
 	track_basis = global_basis.orthonormalized()
 	track_fov = camera.fov
 	track_far = camera.far
+	camera_mode = CameraMode.THIRD_PERSON if GameState.default_camera_pov == 1 else CameraMode.TRACK
+	if not GameState.settings_changed.is_connected(_on_settings_changed):
+		GameState.settings_changed.connect(_on_settings_changed)
+	if camera_mode == CameraMode.THIRD_PERSON and target != null:
+		call_deferred("snap_to_target")
+
+func _on_settings_changed() -> void:
+	var target_mode := CameraMode.THIRD_PERSON if GameState.default_camera_pov == 1 else CameraMode.TRACK
+	if camera_mode != target_mode:
+		set_camera_mode(target_mode)
+		snap_to_target()
+
+func snap_to_target() -> void:
+	if target == null:
+		return
+	if camera_mode == CameraMode.THIRD_PERSON:
+		position = target.get_vehicle_position() + Vector3(0.0, third_person_height, 0.0)
+		var forward := target.get_vehicle_forward()
+		forward.y = 0.0
+		if forward.length_squared() > 0.0001:
+			var desired := Basis.looking_at(forward.normalized(), Vector3.UP)
+			global_basis = (desired * Basis(Vector3.RIGHT, deg_to_rad(third_person_pitch_deg))).orthonormalized()
+		camera.position.z = third_person_distance_min
+		camera.fov = third_person_fov_min
+		camera.far = third_person_far
+	else:
+		position = target.get_vehicle_position()
+		global_basis = track_basis
+		camera.position.z = 10.0
+		camera.fov = track_fov
+		camera.far = track_far
 
 func _unhandled_input(event):
 	if event.is_action_pressed("camera_toggle"):
@@ -41,6 +72,7 @@ func set_camera_mode(mode: CameraMode) -> void:
 func toggle_camera_mode() -> void:
 	var next_mode = CameraMode.THIRD_PERSON if camera_mode == CameraMode.TRACK else CameraMode.TRACK
 	set_camera_mode(next_mode)
+	GameState.set_default_camera_pov(1 if next_mode == CameraMode.THIRD_PERSON else 0)
 
 # Functions
 

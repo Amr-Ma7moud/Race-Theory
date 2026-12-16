@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://bpj6m4vpmv626" path="res://models/track-straight.glb" id="6_track_straight"]
 [ext_resource type="PackedScene" uid="uid://dnonb1wl5fs0h" path="res://models/decoration-forest.glb" id="7_forest"]
 [ext_resource type="PackedScene" uid="uid://c44tfiddyjjm1" path="res://models/vehicle-truck-green.glb" id="8_tbmy8"]
+[ext_resource type="PackedScene" path="res://scenes/records_overlay.tscn" id="9_records"]
+[ext_resource type="PackedScene" path="res://scenes/settings_overlay.tscn" id="10_settings"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
 content_margin_left = 18.0
@@ -309,3 +311,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 0.62)
 theme_override_font_sizes/font_size = 12
 text = "Car"
 horizontal_alignment = 1
+
+[node name="RecordsOverlay" parent="." instance=ExtResource("9_records")]
+
+[node name="SettingsOverlay" parent="." instance=ExtResource("10_settings")]
