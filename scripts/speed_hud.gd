@@ -12,6 +12,7 @@ extends CanvasLayer
 @onready var lap_count_label: Label = $Root/TopLeft/VBox/LapCountLabel
 @onready var best_lap_label: Label = $Root/TopLeft/VBox/BestLapLabel
 @onready var current_time_label: Label = $Root/TopLeft/VBox/CurrentTimeLabel
+@onready var split_delta_label: Label = $Root/TopLeft/VBox/SplitDeltaLabel
 @onready var sector_pips: Array[ColorRect] = [
 	$Root/TopLeft/VBox/SectorPips/Pip1,
 	$Root/TopLeft/VBox/SectorPips/Pip2,
@@ -20,6 +21,9 @@ extends CanvasLayer
 @onready var lap_history_list: VBoxContainer = $Root/TopLeft/VBox/LapHistoryList
 @onready var lap_toast: PanelContainer = $Root/TopCenter/LapToast
 @onready var toast_label: Label = $Root/TopCenter/LapToast/ToastLabel
+@onready var lap_sound: AudioStreamPlayer = $LapSound
+@onready var best_lap_sound: AudioStreamPlayer = $BestLapSound
+@onready var respawn_sound: AudioStreamPlayer = $RespawnSound
 
 var _toast_tween: Tween
 
@@ -36,6 +40,8 @@ func set_lap_tracker(tracker: Node3D) -> void:
 			lap_tracker.lap_completed.connect(_on_lap_completed)
 		if not lap_tracker.checkpoint_passed.is_connected(_on_checkpoint_passed):
 			lap_tracker.checkpoint_passed.connect(_on_checkpoint_passed)
+		if not lap_tracker.vehicle_respawned.is_connected(_on_vehicle_respawned):
+			lap_tracker.vehicle_respawned.connect(_on_vehicle_respawned)
 	_refresh_lap_header()
 
 func _refresh_lap_header() -> void:
@@ -52,28 +58,39 @@ func _refresh_sector_pips(passed_count: int) -> void:
 	for i in range(sector_pips.size()):
 		sector_pips[i].color = Color(1.0, 1.0, 1.0, 0.95) if i < passed_count else Color(1.0, 1.0, 1.0, 0.22)
 
-func _on_checkpoint_passed(checkpoint_number: int, _total: int) -> void:
+func _on_checkpoint_passed(checkpoint_number: int, _total: int, _split_delta: float, _has_delta: bool) -> void:
 	_refresh_sector_pips(checkpoint_number)
+
+func _on_vehicle_respawned() -> void:
+	if respawn_sound != null:
+		respawn_sound.play()
+	_show_toast("Back on Track", Color(1.0, 1.0, 1.0))
 
 func _on_lap_completed(lap_number: int, lap_time: float, is_best: bool) -> void:
 	_refresh_sector_pips(0)
 	_refresh_lap_header()
 	_rebuild_lap_history()
 
+	if is_best and best_lap_sound != null:
+		best_lap_sound.play()
+	elif lap_sound != null:
+		lap_sound.play()
+
 	var time_str := GameState.format_time(lap_time)
 	if is_best:
-		toast_label.text = "Lap %d   %s   Best" % [lap_number, time_str]
-		toast_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35))
+		_show_toast("Lap %d   %s   Best" % [lap_number, time_str], Color(1.0, 0.85, 0.35))
 	else:
-		toast_label.text = "Lap %d   %s" % [lap_number, time_str]
-		toast_label.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
+		_show_toast("Lap %d   %s" % [lap_number, time_str], Color(1.0, 1.0, 1.0))
 
+func _show_toast(message: String, color: Color) -> void:
+	toast_label.text = message
+	toast_label.add_theme_color_override("font_color", color)
 	lap_toast.visible = true
 	lap_toast.modulate.a = 1.0
 	if _toast_tween != null:
 		_toast_tween.kill()
 	_toast_tween = create_tween()
-	_toast_tween.tween_interval(2.0)
+	_toast_tween.tween_interval(1.8)
 	_toast_tween.tween_property(lap_toast, "modulate:a", 0.0, 0.45)
 	_toast_tween.tween_callback(func(): lap_toast.visible = false)
 
@@ -109,6 +126,17 @@ func _rebuild_lap_history() -> void:
 func _process(_delta: float) -> void:
 	if lap_tracker != null:
 		current_time_label.text = GameState.format_time(lap_tracker.current_lap_time)
+		var split_info: Dictionary = lap_tracker.get_live_split_delta()
+		if bool(split_info.get("valid", false)):
+			var d := float(split_info["delta"])
+			split_delta_label.visible = true
+			split_delta_label.text = GameState.format_delta(d)
+			if d <= 0.0:
+				split_delta_label.add_theme_color_override("font_color", Color(0.35, 0.92, 0.6))
+			else:
+				split_delta_label.add_theme_color_override("font_color", Color(1.0, 0.42, 0.32))
+		else:
+			split_delta_label.visible = false
 
 	if vehicle == null:
 		return

@@ -56,9 +56,11 @@ var _prev_pos_initialized: bool = false
 
 # Public Functions
 
-func get_vehicle_position() -> Vector3: return vehicle_model.global_position
+func get_vehicle_position() -> Vector3:
+	return vehicle_model.global_position if vehicle_model != null else global_position
 
-func get_vehicle_forward() -> Vector3: return vehicle_model.global_basis.z
+func get_vehicle_forward() -> Vector3:
+	return vehicle_model.global_basis.z if vehicle_model != null else global_basis.z
 
 func get_speed_kmh() -> float: return speed_kmh
 
@@ -67,6 +69,38 @@ func get_speed_change() -> float: return speed_change_kmh_per_sec
 func get_max_display_kmh() -> float: return drive_power * 1.25
 
 func is_reversing() -> bool: return linear_velocity.dot(get_vehicle_forward()) < -0.5
+
+func is_grounded() -> bool: return raycast != null and raycast.is_colliding()
+
+func get_throttle_input() -> float: return input.z
+
+func respawn_at(world_pos: Vector3, yaw_rad: float) -> void:
+	if sphere != null:
+		sphere.linear_velocity = Vector3.ZERO
+		sphere.angular_velocity = Vector3.ZERO
+		sphere.global_position = world_pos + Vector3(0.0, 0.65, 0.0)
+	if raycast != null and sphere != null:
+		raycast.global_position = sphere.global_position
+	if vehicle_model != null:
+		vehicle_model.global_position = world_pos
+		vehicle_model.global_basis = Basis(Vector3.UP, yaw_rad)
+		prev_position = vehicle_model.position
+	_prev_pos_initialized = true
+	linear_speed = 0.0
+	acceleration = 0.0
+	angular_speed = 0.0
+	calculated_lean = 0.0
+	input = Vector3.ZERO
+	linear_velocity = Vector3.ZERO
+	speed_kmh = 0.0
+	_prev_speed_kmh = 0.0
+	speed_change_kmh_per_sec = 0.0
+	if vehicle_body != null:
+		vehicle_body.rotation = Vector3.ZERO
+	if trail_left != null:
+		trail_left.emitting = false
+	if trail_right != null:
+		trail_right.emitting = false
 
 func _ready():
 	if custom_model_scene != null:
@@ -151,8 +185,7 @@ func _physics_process(delta):
 	linear_velocity = (vehicle_model.position - prev_position) / maxf(delta, 0.0001)
 	prev_position = vehicle_model.position
 
-	var planar_speed := Vector2(linear_velocity.x, linear_velocity.z).length()
-	var raw_speed_kmh := planar_speed * SPEED_TO_KMH
+	var raw_speed_kmh := linear_velocity.length() * SPEED_TO_KMH
 	speed_kmh = lerpf(speed_kmh, raw_speed_kmh, clampf(delta * 12.0, 0.0, 1.0))
 	var raw_change := (speed_kmh - _prev_speed_kmh) / maxf(delta, 0.0001)
 	speed_change_kmh_per_sec = lerpf(speed_change_kmh_per_sec, raw_change, clampf(delta * 8.0, 0.0, 1.0))

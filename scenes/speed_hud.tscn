@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" path="res://scripts/speed_hud.gd" id="1_speed_hud"]
 [ext_resource type="Script" path="res://scripts/speed_gauge.gd" id="2_speed_gauge"]
+[ext_resource type="AudioStream" path="res://audio/sfx/lap_complete.ogg" id="3_lap_sfx"]
+[ext_resource type="AudioStream" path="res://audio/sfx/lap_best.ogg" id="4_best_sfx"]
+[ext_resource type="AudioStream" path="res://audio/sfx/respawn.ogg" id="5_respawn_sfx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
 content_margin_left = 18.0
@@ -58,6 +61,16 @@ theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 28
 text = "00:00.00"
+
+[node name="SplitDeltaLabel" type="Label" parent="Root/TopLeft/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.92, 0.6, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.65)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 14
+text = "-0.00"
 
 [node name="SectorPips" type="HBoxContainer" parent="Root/TopLeft/VBox"]
 layout_mode = 2
@@ -202,3 +215,18 @@ theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 12
 text = "0 km/h/s"
 horizontal_alignment = 1
+
+[node name="LapSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_lap_sfx")
+volume_db = -5.0
+bus = &"SFX"
+
+[node name="BestLapSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_best_sfx")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="RespawnSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_respawn_sfx")
+volume_db = -6.0
+bus = &"SFX"

@@ -19,6 +19,7 @@ func _ready() -> void:
 
 	if view != null:
 		view.target = player_vehicle
+		view.snap_to_target()
 	if lap_tracker != null:
 		lap_tracker.target_vehicle = player_vehicle
 	if speed_hud != null:
