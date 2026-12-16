@@ -95,17 +95,22 @@ texture = SubResource("GradientTexture2D_ring")
 
 [node name="EngineAudio" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("4_engine")
+bus = &"Engine"
 
 [node name="SkidAudio" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("5_skid")
+bus = &"SFX"
 
 [node name="ImpactAudio" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("6_impact")
+bus = &"SFX"
 
 [node name="FlagAudio" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("7_flag")
+bus = &"SFX"
 
 [node name="TransitionAudio" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("8_trans")
+bus = &"SFX"
 
 [node name="SplashAnimator" type="AnimationPlayer" parent="."]
