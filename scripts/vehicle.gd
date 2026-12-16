@@ -46,6 +46,8 @@ var calculated_lean: float
 
 func get_vehicle_position() -> Vector3: return vehicle_model.global_position
 
+func get_vehicle_forward() -> Vector3: return vehicle_model.global_basis.z
+
 # Functions
 
 func _physics_process(delta):
