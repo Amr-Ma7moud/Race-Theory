@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://d3n8x7m4p2q1r"]
+
+[ext_resource type="Script" path="res://scripts/splash/logo_stage_2d.gd" id="1_stage"]
+[ext_resource type="PackedScene" path="res://race_theory_logo_assets/RaceTheoryLogo.tscn" id="2_logo"]
+[ext_resource type="Texture2D" path="res://sprites/smoke.png" id="3_smoke"]
+[ext_resource type="AudioStream" uid="uid://j6x2is8pyt8y" path="res://audio/engine.ogg" id="4_engine"]
+[ext_resource type="AudioStream" uid="uid://2in1jtv5bh0y" path="res://audio/skid.ogg" id="5_skid"]
+[ext_resource type="AudioStream" uid="uid://io4pmr3lo1dy" path="res://audio/impact.ogg" id="6_impact"]
+[ext_resource type="AudioStream" path="res://audio/splash/flag_unfold.ogg" id="7_flag"]
+[ext_resource type="AudioStream" path="res://audio/splash/menu_transition.ogg" id="8_trans"]
+
+[sub_resource type="Curve2D" id="Curve2D_car"]
+bake_interval = 4.0
+_data = {
+"points": PackedVector2Array(0, 0, -160, 20, 1660, 680, 135, 50, -65, -105, 1330, 655, 65, 60, -100, -45, 1245, 505, 100, 22, 0, 0, 1060, 448)
+}
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_dust_alpha"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.18, 0.92), 0.0, 0.0, 0, 0, Vector2(0.7, 0.65), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_dust_alpha"]
+curve = SubResource("Curve_dust_alpha")
+
+[sub_resource type="Curve" id="Curve_dust_scale"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.45, 0.95), 0.0, 0.0, 0, 0, Vector2(1, 0.55), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_dust_scale"]
+curve = SubResource("Curve_dust_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dust"]
+particle_flag_disable_z = true
+direction = Vector3(1, -0.35, 0)
+spread = 28.0
+initial_velocity_min = 120.0
+initial_velocity_max = 260.0
+gravity = Vector3(0, -35, 0)
+damping_min = 180.0
+damping_max = 260.0
+scale_min = 0.25
+scale_max = 0.52
+scale_curve = SubResource("CurveTexture_dust_scale")
+color = Color(0.992, 0.941, 0.824, 0.88)
+alpha_curve = SubResource("CurveTexture_dust_alpha")
+
+[sub_resource type="Gradient" id="Gradient_ring"]
+offsets = PackedFloat32Array(0.55, 0.78, 0.9, 1)
+colors = PackedColorArray(1, 0.94, 0.78, 0, 1, 0.94, 0.78, 0.85, 1, 0.85, 0.55, 0.6, 1, 0.85, 0.55, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ring"]
+gradient = SubResource("Gradient_ring")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="LogoStage2D" type="Node2D"]
+script = ExtResource("1_stage")
+
+[node name="LogoRoot" type="Node2D" parent="."]
+
+[node name="RaceTheoryLogo" parent="LogoRoot" instance=ExtResource("2_logo")]
+
+[node name="CarPath" type="Path2D" parent="LogoRoot"]
+curve = SubResource("Curve2D_car")
+
+[node name="CarFollower" type="PathFollow2D" parent="LogoRoot/CarPath"]
+position = Vector2(1660, 680)
+rotates = false
+loop = false
+
+[node name="DustParticles" type="GPUParticles2D" parent="LogoRoot"]
+z_index = 12
+z_as_relative = false
+position = Vector2(1215, 460)
+emitting = false
+amount = 26
+process_material = SubResource("ParticleProcessMaterial_dust")
+texture = ExtResource("3_smoke")
+lifetime = 0.7
+fixed_fps = 60
+local_coords = false
+
+[node name="ImpactRing" type="Sprite2D" parent="LogoRoot"]
+visible = false
+z_index = 7
+z_as_relative = false
+position = Vector2(680, 585)
+texture = SubResource("GradientTexture2D_ring")
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="EngineAudio" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("4_engine")
+
+[node name="SkidAudio" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("5_skid")
+
+[node name="ImpactAudio" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("6_impact")
+
+[node name="FlagAudio" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("7_flag")
+
+[node name="TransitionAudio" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("8_trans")
+
+[node name="SplashAnimator" type="AnimationPlayer" parent="."]
