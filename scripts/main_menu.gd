@@ -3,45 +3,83 @@ extends Control
 const PRACTICE_SCENE := "res://scenes/main.tscn"
 
 @onready var camera_pivot: Node3D = $Backdrop/SubViewport/Showcase/CameraPivot
-@onready var start_ai_button: Button = $Layout/MenuMargin/MenuCard/CardPadding/VBoxContainer/StartAIButton
-@onready var practice_button: Button = $Layout/MenuMargin/MenuCard/CardPadding/VBoxContainer/PracticeButton
-@onready var records_button: Button = $Layout/MenuMargin/MenuCard/CardPadding/VBoxContainer/RecordsButton
-@onready var settings_button: Button = $Layout/MenuMargin/MenuCard/CardPadding/VBoxContainer/SettingsButton
-@onready var quit_button: Button = $Layout/MenuMargin/MenuCard/CardPadding/VBoxContainer/QuitButton
-@onready var status_panel: PanelContainer = $Layout/MenuMargin/MenuCard/CardPadding/VBoxContainer/StatusPanel
-@onready var status_label: Label = $Layout/MenuMargin/MenuCard/CardPadding/VBoxContainer/StatusPanel/StatusLabel
+@onready var hero_mount: Node3D = $Backdrop/SubViewport/Showcase/HeroMount
+
+@onready var category_label: Label = $SafeArea/Columns/RightColumn/GaragePlate/VBox/MetaRow/CategoryLabel
+@onready var rating_label: Label = $SafeArea/Columns/RightColumn/GaragePlate/VBox/MetaRow/RatingLabel
+@onready var prev_vehicle_button: Button = $SafeArea/Columns/RightColumn/GaragePlate/VBox/PickerRow/PrevVehicleButton
+@onready var vehicle_name_label: Label = $SafeArea/Columns/RightColumn/GaragePlate/VBox/PickerRow/VehicleNameLabel
+@onready var next_vehicle_button: Button = $SafeArea/Columns/RightColumn/GaragePlate/VBox/PickerRow/NextVehicleButton
+
+@onready var start_ai_button: Button = $SafeArea/Columns/LeftRail/NavButtons/StartAIButton
+@onready var practice_button: Button = $SafeArea/Columns/LeftRail/NavButtons/PracticeButton
+@onready var records_button: Button = $SafeArea/Columns/LeftRail/NavButtons/RecordsButton
+@onready var settings_button: Button = $SafeArea/Columns/LeftRail/NavButtons/SettingsButton
+@onready var quit_button: Button = $SafeArea/Columns/LeftRail/NavButtons/QuitButton
+@onready var status_panel: PanelContainer = $SafeArea/Columns/LeftRail/NavButtons/StatusPanel
+@onready var status_label: Label = $SafeArea/Columns/LeftRail/NavButtons/StatusPanel/StatusLabel
 
 func _ready() -> void:
+	prev_vehicle_button.pressed.connect(_on_prev_vehicle_pressed)
+	next_vehicle_button.pressed.connect(_on_next_vehicle_pressed)
 	start_ai_button.pressed.connect(_on_start_ai_pressed)
 	practice_button.pressed.connect(_on_practice_pressed)
 	records_button.pressed.connect(_on_records_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 	status_panel.visible = false
+
+	_refresh_vehicle_selector()
 	practice_button.grab_focus()
 
 func _process(delta: float) -> void:
 	if camera_pivot != null:
 		camera_pivot.rotate_y(delta * 0.18)
 
-func _show_stub_status(message: String) -> void:
+func _refresh_vehicle_selector() -> void:
+	var entry := GameState.get_selected_vehicle()
+	var index := GameState.selected_vehicle_index + 1
+	var total := GameState.VEHICLES.size()
+
+	category_label.text = "%s  •  %d / %d" % [String(entry["category"]).to_upper(), index, total]
+	rating_label.text = "POWER: %s" % String(entry["speed_rating"]).to_upper()
+	vehicle_name_label.text = String(entry["name"]).to_upper()
+
+	if hero_mount != null:
+		for child in hero_mount.get_children():
+			hero_mount.remove_child(child)
+			child.queue_free()
+		var model_scene: PackedScene = load(entry["model_path"])
+		if model_scene != null:
+			var preview_model := model_scene.instantiate()
+			hero_mount.add_child(preview_model)
+
+func _on_prev_vehicle_pressed() -> void:
+	GameState.select_previous_vehicle()
+	_refresh_vehicle_selector()
+
+func _on_next_vehicle_pressed() -> void:
+	GameState.select_next_vehicle()
+	_refresh_vehicle_selector()
+
+func _show_status(message: String) -> void:
 	status_label.text = message
 	status_panel.visible = true
 	status_panel.modulate.a = 0.0
 	var tween := create_tween()
-	tween.tween_property(status_panel, "modulate:a", 1.0, 0.18)
+	tween.tween_property(status_panel, "modulate:a", 1.0, 0.15)
 
 func _on_start_ai_pressed() -> void:
-	_show_stub_status("AI Race mode is coming soon.")
+	_show_status("AI Race mode is coming soon.")
 
 func _on_practice_pressed() -> void:
 	get_tree().change_scene_to_file(PRACTICE_SCENE)
 
 func _on_records_pressed() -> void:
-	_show_stub_status("Lap Records & Leaderboards are coming soon.")
+	_show_status("Lap Records are coming soon.")
 
 func _on_settings_pressed() -> void:
-	_show_stub_status("Audio & Graphics Settings are coming soon.")
+	_show_status("Settings are coming soon.")
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()

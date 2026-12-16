@@ -2,13 +2,13 @@ extends CanvasLayer
 
 const MAIN_MENU_SCENE := "res://scenes/main_menu.tscn"
 
-@onready var resume_button: Button = $Root/CenterContainer/MenuCard/CardPadding/VBoxContainer/ResumeButton
-@onready var restart_button: Button = $Root/CenterContainer/MenuCard/CardPadding/VBoxContainer/RestartButton
-@onready var settings_button: Button = $Root/CenterContainer/MenuCard/CardPadding/VBoxContainer/SettingsButton
-@onready var main_menu_button: Button = $Root/CenterContainer/MenuCard/CardPadding/VBoxContainer/MainMenuButton
-@onready var quit_button: Button = $Root/CenterContainer/MenuCard/CardPadding/VBoxContainer/QuitButton
-@onready var status_panel: PanelContainer = $Root/CenterContainer/MenuCard/CardPadding/VBoxContainer/StatusPanel
-@onready var status_label: Label = $Root/CenterContainer/MenuCard/CardPadding/VBoxContainer/StatusPanel/StatusLabel
+@onready var resume_button: Button = $Root/CenterContainer/Column/ResumeButton
+@onready var restart_button: Button = $Root/CenterContainer/Column/RestartButton
+@onready var settings_button: Button = $Root/CenterContainer/Column/SettingsButton
+@onready var main_menu_button: Button = $Root/CenterContainer/Column/MainMenuButton
+@onready var quit_button: Button = $Root/CenterContainer/Column/QuitButton
+@onready var status_panel: PanelContainer = $Root/CenterContainer/Column/StatusPanel
+@onready var status_label: Label = $Root/CenterContainer/Column/StatusPanel/StatusLabel
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
