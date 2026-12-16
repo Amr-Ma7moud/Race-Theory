@@ -1,5 +1,12 @@
 class_name Vehicle extends Node3D
 
+const SPEED_TO_KMH: float = 9.0
+
+@export_group("Vehicle Config")
+@export var vehicle_display_name: String = "Yellow Truck"
+@export var drive_power: float = 100.0
+@export var custom_model_scene: PackedScene
+
 # Nodes
 
 @onready var sphere: RigidBody3D = $Sphere
@@ -42,11 +49,48 @@ var prev_position: Vector3
 
 var calculated_lean: float
 
+var speed_kmh: float = 0.0
+var speed_change_kmh_per_sec: float = 0.0
+var _prev_speed_kmh: float = 0.0
+var _prev_pos_initialized: bool = false
+
 # Public Functions
 
 func get_vehicle_position() -> Vector3: return vehicle_model.global_position
 
 func get_vehicle_forward() -> Vector3: return vehicle_model.global_basis.z
+
+func get_speed_kmh() -> float: return speed_kmh
+
+func get_speed_change() -> float: return speed_change_kmh_per_sec
+
+func get_max_display_kmh() -> float: return drive_power * 1.25
+
+func is_reversing() -> bool: return linear_velocity.dot(get_vehicle_forward()) < -0.5
+
+func _ready():
+	if custom_model_scene != null:
+		apply_model_scene(custom_model_scene)
+	vehicle_model.position = sphere.position - Vector3(0, 0.65, 0)
+	prev_position = vehicle_model.position
+	_prev_pos_initialized = true
+
+func apply_model_scene(model_scene: PackedScene) -> void:
+	if model_scene == null or vehicle_model == null:
+		return
+	var old_model := vehicle_model.get_node_or_null("Model")
+	if old_model != null:
+		vehicle_model.remove_child(old_model)
+		old_model.queue_free()
+	var new_model := model_scene.instantiate()
+	new_model.name = "Model"
+	vehicle_model.add_child(new_model)
+	vehicle_model.move_child(new_model, 0)
+	vehicle_body = new_model.get_node_or_null("body")
+	wheel_fl = new_model.get_node_or_null("wheel-front-left")
+	wheel_fr = new_model.get_node_or_null("wheel-front-right")
+	wheel_bl = new_model.get_node_or_null("wheel-back-left")
+	wheel_br = new_model.get_node_or_null("wheel-back-right")
 
 # Functions
 
@@ -100,8 +144,19 @@ func _physics_process(delta):
 
 	# Calculate vehicle model linear velocity
 
-	linear_velocity = (vehicle_model.position - prev_position) / delta
+	if not _prev_pos_initialized:
+		prev_position = vehicle_model.position
+		_prev_pos_initialized = true
+
+	linear_velocity = (vehicle_model.position - prev_position) / maxf(delta, 0.0001)
 	prev_position = vehicle_model.position
+
+	var planar_speed := Vector2(linear_velocity.x, linear_velocity.z).length()
+	var raw_speed_kmh := planar_speed * SPEED_TO_KMH
+	speed_kmh = lerpf(speed_kmh, raw_speed_kmh, clampf(delta * 12.0, 0.0, 1.0))
+	var raw_change := (speed_kmh - _prev_speed_kmh) / maxf(delta, 0.0001)
+	speed_change_kmh_per_sec = lerpf(speed_change_kmh_per_sec, raw_change, clampf(delta * 8.0, 0.0, 1.0))
+	_prev_speed_kmh = speed_kmh
 
 	# Visual and audio effects
 
@@ -118,7 +173,7 @@ func handle_input(delta):
 		input.x = Input.get_axis("left", "right")
 		input.z = Input.get_axis("back", "forward")
 
-	sphere.angular_velocity += vehicle_model.get_global_transform().basis.x * (linear_speed * 100) * delta
+	sphere.angular_velocity += vehicle_model.get_global_transform().basis.x * (linear_speed * drive_power) * delta
 
 func effect_body(delta):
 	
