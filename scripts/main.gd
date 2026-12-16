@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var view: Node3D = $View
 @onready var speed_hud: CanvasLayer = $SpeedHUD
+@onready var lap_tracker: Node3D = $LapTracker
 
 func _ready() -> void:
 	var old_vehicle := get_node_or_null("Vehicle")
@@ -18,6 +19,9 @@ func _ready() -> void:
 
 	if view != null:
 		view.target = player_vehicle
+	if lap_tracker != null:
+		lap_tracker.target_vehicle = player_vehicle
 	if speed_hud != null:
 		speed_hud.view = view
 		speed_hud.set_vehicle(player_vehicle)
+		speed_hud.set_lap_tracker(lap_tracker)

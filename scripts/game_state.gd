@@ -49,6 +49,29 @@ const VEHICLES: Array[Dictionary] = [
 ]
 
 var selected_vehicle_index: int = 0
+var recorded_laps: Array[Dictionary] = []
+var overall_best_lap: float = -1.0
+
+func format_time(seconds: float) -> String:
+	if seconds < 0.0:
+		return "--:--.--"
+	var total_cs := int(round(seconds * 100.0))
+	var cs := total_cs % 100
+	var total_sec := total_cs / 100
+	var sec := total_sec % 60
+	var mins := total_sec / 60
+	return "%02d:%02d.%02d" % [mins, sec, cs]
+
+func record_lap(vehicle_name: String, lap_number: int, lap_time: float) -> bool:
+	var is_best := overall_best_lap < 0.0 or lap_time < overall_best_lap
+	if is_best:
+		overall_best_lap = lap_time
+	recorded_laps.append({
+		"vehicle": vehicle_name,
+		"lap": lap_number,
+		"time": lap_time,
+	})
+	return is_best
 
 func get_selected_vehicle() -> Dictionary:
 	return VEHICLES[selected_vehicle_index]
